@@ -33,6 +33,13 @@ describe('BinaryExpression', () => {
           'const result = leftOperand - 11',
 
           `
+          const value = (
+            source.first
+              .second()
+              + third
+          )
+          `,
+          `
           const result = leftOperand
             + 11
           `,
@@ -242,6 +249,22 @@ describe('BinaryExpression', () => {
           ],
           [
             [
+              {
+                code: `
+                  const value = (
+                    source.first
+                      .second()
+                    + third
+                  )
+                `,
+                output: `
+                  const value = (
+                    source.first
+                      .second()
+                      + third
+                  )
+                `,
+              },
               {
                 code: `
                   const result = leftOperand
