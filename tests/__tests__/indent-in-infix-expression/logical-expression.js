@@ -17,6 +17,19 @@ describe('LogicalExpression', () => {
       describe('valid code only', () => {
         const validCodes = [
           `
+          const value = (
+            first
+            ?? second
+          )
+          `,
+          `
+          const value = (
+            source.first
+              ?.second
+              ?? third
+          )
+          `,
+          `
           if (first
             || second
           ) {
@@ -87,6 +100,27 @@ describe('LogicalExpression', () => {
 
       describe('Must add indent (x1)', () => {
         const invalidCases = ESLintHelper.expandInvalidCases([
+          [
+            [
+              {
+                code: `
+                  const value = (
+                    source.first
+                      ?.second
+                    ?? third
+                  )
+                `,
+                output: `
+                  const value = (
+                    source.first
+                      ?.second
+                      ?? third
+                  )
+                `,
+              },
+            ],
+            ['Must add indent before "??".'],
+          ],
           [
             [
               {
